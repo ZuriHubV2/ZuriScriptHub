@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Script Hub</title>
+  <style>
+    body {
+      background: #0f0f0f;
+      color: white;
+      text-align: center;
+      font-family: Arial;
+    }
+    button {
+      padding: 10px 20px;
+      background: #00ffcc;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔥 My Script Hub</h1>
+  <p>Best MM2 Script</p>
+
+  <button onclick="copyScript()">Copy Script</button>
+
+  <script>
+    function copyScript() {
+      const script = `loadstring(game:HttpGet("YOUR_SCRIPT_LINK"))()`;
+      navigator.clipboard.writeText(script);
+      alert("Copied!");
+    }
+  </script>
+
+</body>
+</html>
