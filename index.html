@@ -1,37 +1,133 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Script Hub</title>
-  <style>
-    body {
-      background: #0f0f0f;
-      color: white;
-      text-align: center;
-      font-family: Arial;
-    }
-    button {
-      padding: 10px 20px;
-      background: #00ffcc;
-      border: none;
-      cursor: pointer;
-      font-size: 16px;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>ZuriHub Script</title>
+<style>
+  body {
+    margin: 0;
+    background: #0b0b0f;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 40px;
+    color: #00ffd5;
+    text-shadow: 0 0 15px #00ffd5;
+  }
+
+  .card {
+    background: #121218;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 30px;
+    box-shadow: 0 0 25px rgba(0,255,213,0.1);
+  }
+
+  .features {
+    text-align: left;
+    margin-top: 15px;
+  }
+
+  .features li {
+    margin: 8px 0;
+  }
+
+  .script-box {
+    background: #0f0f14;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    font-family: monospace;
+    font-size: 14px;
+    color: #00ffd5;
+    word-wrap: break-word;
+  }
+
+  .btn {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #00ffd5;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn:hover {
+    background: #00c2a5;
+  }
+
+  .status {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  .footer {
+    margin-top: 50px;
+    font-size: 12px;
+    color: #555;
+  }
+
+</style>
 </head>
 <body>
 
-  <h1>🔥 My Script Hub</h1>
-  <p>Best MM2 Script</p>
+<div class="container">
 
-  <button onclick="copyScript()">Copy Script</button>
+  <h1>🔥 ZuriHub Script</h1>
+  <p>Best MM2 Script Hub | Fast • Clean • OP</p>
 
-  <script>
-    function copyScript() {
-      const script = `loadstring(game:HttpGet("YOUR_SCRIPT_LINK"))()`;
-      navigator.clipboard.writeText(script);
-      alert("Copied!");
-    }
-  </script>
+  <div class="card">
+    <h2>🎯 Features</h2>
+    <ul class="features">
+      <li>✔ Aimbot</li>
+      <li>✔ ESP (Players, Gun Drop)</li>
+      <li>✔ Auto Shoot</li>
+      <li>✔ Silent Aim</li>
+      <li>✔ Clean UI</li>
+    </ul>
+
+    <div class="script-box" id="script">
+loadstring(game:HttpGet("YOUR_SCRIPT_LINK_HERE"))()
+    </div>
+
+    <button class="btn" onclick="copyScript()">📋 Copy Script</button>
+    <div class="status" id="status">Ready to copy</div>
+  </div>
+
+  <div class="footer">
+    © 2026 ZuriHub | Not affiliated with Roblox
+  </div>
+
+</div>
+
+<script>
+function copyScript() {
+  const scriptText = document.getElementById("script").innerText;
+  navigator.clipboard.writeText(scriptText);
+
+  const status = document.getElementById("status");
+  status.innerText = "Copied to clipboard!";
+  status.style.color = "#00ffd5";
+
+  setTimeout(() => {
+    status.innerText = "Ready to copy";
+    status.style.color = "#aaa";
+  }, 2000);
+}
+</script>
 
 </body>
 </html>
